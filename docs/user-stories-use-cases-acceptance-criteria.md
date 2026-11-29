@@ -172,7 +172,7 @@ The charter identifies the solo project developer and course adviser/instructor 
 
 - **AC-037:** Given connectivity and weather data are available, when I request weather context, then the available temperature, humidity, UV index, and relevant conditions are shown with their source/context.
 - **AC-038:** Given I choose device location, when location permission is requested, then its purpose is explained and location use occurs only with permission; I can choose a city manually instead.
-- **AC-039:** Given location permission is denied, manual city selection is unavailable, weather retrieval fails, or the device is offline, when weather is requested, then the limitation is communicated and no live weather update is claimed.
+- **AC-039:** Given location permission is denied, manual city selection is unavailable, weather retrieval fails, or the device is offline, when weather is requested, then the limitation is communicated and no live weather update is claimed. When current weather data is missing or stale, CelestCare communicates that limitation and uses baseline context instead of presenting stale weather as current.
 
 #### US-CTX-02 — Request a grounded explanation (`AI-001`)
 
