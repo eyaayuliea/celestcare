@@ -15,15 +15,17 @@
 
 ## Publication order
 
-1. Create epics E1–E11.
-2. Create the authentication design/configuration task T1.1 under E1.
-3. Create hosted authentication feature F1.1 under E1, blocked by T1.1.
-4. Create authentication UI task T1.2 under E1, blocked by F1.1.
-5. Create remaining features and tasks in dependency order.
-6. Create testing issues.
-7. Create documentation issues.
-8. Create deployment issues.
-9. Create verified bug issues only if a defect is reproduced.
+1. Create E12 and complete its requirements/design features and tasks.
+2. Create epics E1–E11.
+3. Create the authentication design/configuration task T1.1 under E1.
+4. Create hosted authentication feature F1.1 under E1, blocked by T1.1.
+5. Create authentication UI task T1.2 under E1, blocked by F1.1.
+6. Create the Expo cross-platform foundation task T11.0 after E12 and T1.1.
+7. Create remaining features and tasks in dependency order.
+8. Create testing issues.
+9. Create documentation issues.
+10. Create deployment issues.
+11. Create verified bug issues only if a defect is reproduced.
 
 ## Duplicate baseline
 

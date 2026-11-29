@@ -2,6 +2,16 @@
 
 GitHub issue creation is not available through the connected tools. This document is ready for manual publication. No issue numbers are claimed.
 
+## Epic 12 — Requirements and System Design
+
+- Objective: Complete charter-required requirements analysis and system design before implementation approval.
+- Charter areas: Milestone 1 – Requirements Analysis; Milestone 2 – System Design
+- Requirements: Charter milestone deliverables
+- Scope: requirements traceability, user stories, use cases, feasibility, risks, architecture, ERD, Supabase/RLS/storage design, UI/UX, integrations, offline/conflict design
+- Milestone: Requirements and System Design
+- Priority: High
+- Labels: epic, documentation, backend, database, frontend, mobile, web
+
 ## Epic 1 — Foundation, Accounts, and Profiles
 
 - Objective: Establish authentication, shared data, profile, and privacy foundations.
@@ -80,7 +90,7 @@ GitHub issue creation is not available through the connected tools. This documen
 - Objective: Protect records and prepare all release targets.
 - Requirements: SEC-001, SEC-002, NFR-SE1
 - Scope: RLS, authorization, secrets, confirmations, hosting, Android, iOS, web
-- Milestone: Testing or Deployment
+- Milestone: Development, Testing, and Deployment
 - Priority: High
 
 ## Epic 11 — Cross-Platform Quality and Release

@@ -2,6 +2,26 @@
 
 Backlog IDs are placeholders until issues are created. Replace each backlog ID with the corresponding GitHub issue number.
 
+## E12 — Requirements and system design
+
+- Children: F12.1, F12.2, F12.3
+- Tasks: T12.1, T12.2, T12.3, T12.4, T12.5, T12.6, T12.7
+- Blocking dependencies: approved charter
+
+| ID | Type | Depends on | Parent |
+|---|---|---|---|
+| E12 | Epic | None | None |
+| F12.1 | Feature | E12 | E12 |
+| T12.1 | Task | F12.1 | E12 |
+| T12.2 | Task | F12.1 | E12 |
+| F12.2 | Feature | F12.1 | E12 |
+| T12.3 | Task | F12.2 | E12 |
+| T12.4 | Task | F12.2 | E12 |
+| F12.3 | Feature | F12.1 | E12 |
+| T12.5 | Task | F12.3 | E12 |
+| T12.6 | Task | F12.2 | E12 |
+| T12.7 | Task | T12.3, T12.4, T12.5, T12.6 | E12 |
+
 ## E1 — Foundation, accounts, and profiles
 
 - Children: F1.1, F1.2
@@ -136,18 +156,19 @@ Backlog IDs are placeholders until issues are created. Replace each backlog ID w
 ## E11 — Cross-platform quality and release
 
 - Children: F11.1
-- Tasks: T11.1, T11.2, T11.3, T11.4, T11.5
-- Blocking dependencies: Epics E1–E10
+- Tasks: T11.0, T11.1, T11.2, T11.3, T11.4, T11.5
+- Blocking dependencies: Epics E12 and E1–E10
 
 | ID | Type | Depends on | Parent |
 |---|---|---|---|
-| E11 | Epic | E1–E10 | None |
-| F11.1 | Feature | E1–E9 | E11 |
+| E11 | Epic | E12, E1–E10 | None |
+| T11.0 | Task | E12, T1.1 | E11 |
+| F11.1 | Feature | T11.0, E1–E9 | E11 |
 | T11.1 | Task | F11.1 | E11 |
 | T11.2 | Task | F11.1 and all implementation features | E11 |
 | T11.3 | Task | F11.1 | E11 |
 | T11.4 | Task | F11.1 | E11 |
-| T11.5 | Task | E11 | E11 |
+| T11.5 | Task | None | E11 |
 | TEST-1 | Testing | E1–E10 | E11 |
 | TEST-5 | Testing | All implementation features | E11 |
 
@@ -178,8 +199,9 @@ Backlog IDs are placeholders until issues are created. Replace each backlog ID w
 7. E3 — hosted allergy and routine integration.
 8. E6 — adherence, journal, and tracking.
 9. E4 and E5 — grounded explanations and weather context.
-10. E8 and E7 — reminders, dashboards, analytics, and exports.
-11. E9 — offline retention, queue, synchronization, and conflicts.
-12. E7 and E8 — analytics/reports and notifications.
+10. E7 — dashboards, analytics, reports, and exports.
+11. E8 — reminders and notification preferences.
+12. E9 — offline retention, queue, synchronization, and conflicts.
 13. E10 — final security and authorization verification.
-14. E11 — cross-platform quality, testing, documentation, and deployment.
+14. T11.0 — Expo and cross-platform foundation.
+15. E11 — cross-platform quality, testing, documentation, and deployment.

@@ -14,14 +14,14 @@
 
 | Category | Count |
 |---|---:|
-| Epic | 11 |
-| Feature | 21 |
-| Task | 16 |
+| Epic | 12 |
+| Feature | 24 |
+| Task | 24 |
 | Bug | 0 |
 | Testing | 5 |
 | Documentation | 3 |
 | Deployment | 4 |
-| **Total** | **60** |
+| **Total** | **72** |
 
 ## Second-pass corrections
 
@@ -34,21 +34,215 @@
 
 ## Creation order
 
-1. Epic 1
-2. Epic 2
-3. Epic 3
-4. Epic 4
-5. Epic 5
-6. Epic 6
-7. Epic 7
-8. Epic 8
-9. Epic 9
-10. Epic 10
-11. Epic 11
-12. Features and tasks beneath each epic
-13. Testing issues
-14. Documentation issues
-15. Deployment issues
+1. Epic 12 — Requirements and System Design
+2. Epic 1
+3. Epic 2
+4. Epic 3
+5. Epic 4
+6. Epic 5
+7. Epic 6
+8. Epic 7
+9. Epic 8
+10. Epic 9
+11. Epic 10
+12. Epic 11
+13. Features and tasks beneath each epic
+14. Testing issues
+15. Documentation issues
+16. Deployment issues
+
+## Epic 12 — Requirements and System Design
+
+### E12
+**Exact title:** `[Epic] Requirements analysis and system design`
+
+**Description:** Complete the charter-required requirements, system architecture, database/backend, UI/UX, integration, and offline design deliverables before implementation approval.
+
+- **Issue type:** Epic
+- **Labels:** `epic`, `documentation`, `backend`, `database`, `frontend`, `mobile`, `web`, `priority: high`
+- **Milestone:** `System Design`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 1 – Requirements Analysis; Charter Milestone 2 – System Design
+- **Parent epic:** None
+- **Dependencies:** Approved charter
+- **Acceptance criteria:**
+  - [ ] Approved requirements and scope are documented as traceable deliverables.
+  - [ ] System architecture, database, backend, UI/UX, integration, and offline designs are reviewable artifacts.
+  - [ ] Design review records open decisions and approval before implementation proceeds.
+  - [ ] No implementation issue duplicates an approved design deliverable.
+
+### F12.1
+**Exact title:** `[Feature] Complete requirements analysis and traceability`
+
+**Description:** Consolidate the approved requirements into user stories, acceptance criteria, use cases, feasibility findings, assumptions, constraints, risks, and traceability.
+
+- **Issue type:** Feature
+- **Labels:** `feature`, `documentation`, `priority: high`
+- **Milestone:** `Requirements`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 1 – Requirements Analysis
+- **Parent epic:** E12
+- **Dependencies:** E12
+- **Acceptance criteria:**
+  - [ ] Each charter requirement has a traceable requirement ID or explicit milestone reference.
+  - [ ] User stories and acceptance criteria cover the approved included features.
+  - [ ] Use cases and feasibility, assumptions, constraints, and risks are documented.
+  - [ ] Requirements are consistent with the charter and existing implementation status.
+
+### T12.1
+**Exact title:** `[Task] Document user stories, use cases, and acceptance criteria`
+
+**Description:** Prepare the charter-required user stories and use-case descriptions for the approved CelestCare workflows.
+
+- **Issue type:** Task
+- **Labels:** `task`, `documentation`, `priority: high`
+- **Milestone:** `Requirements`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 1 – Requirements Analysis
+- **Parent epic:** E12
+- **Dependencies:** F12.1
+- **Acceptance criteria:**
+  - [ ] Core authentication, inventory, routine, journal, adherence, report, offline, and account workflows have use-case descriptions.
+  - [ ] Each user story has measurable acceptance criteria.
+  - [ ] No use case adds functionality outside the charter.
+
+### T12.2
+**Exact title:** `[Task] Document feasibility, assumptions, constraints, risks, and mitigations`
+
+**Description:** Record technical, operational, schedule/resource feasibility and the charter's explicit assumptions, constraints, and risk mitigations.
+
+- **Issue type:** Task
+- **Labels:** `task`, `documentation`, `priority: medium`
+- **Milestone:** `Requirements`
+- **Priority:** Medium
+- **Requirement IDs:** Charter Milestone 1 – Requirements Analysis
+- **Parent epic:** E12
+- **Dependencies:** F12.1
+- **Acceptance criteria:**
+  - [ ] Technical, operational, and schedule/resource feasibility is documented.
+  - [ ] Assumptions, constraints, risks, and mitigations are traceable to charter statements.
+  - [ ] External provider decisions are marked proposed or TBD rather than finalized.
+
+### F12.2
+**Exact title:** `[Feature] Complete architecture and database design`
+
+**Description:** Produce the high-level architecture, database/ERD design, Supabase Auth/RLS/storage configuration, API boundaries, and backend synchronization design.
+
+- **Issue type:** Feature
+- **Labels:** `feature`, `documentation`, `backend`, `database`, `integration`, `priority: high`
+- **Milestone:** `System Design`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 2 – System Design
+- **Parent epic:** E12
+- **Dependencies:** F12.1
+- **Acceptance criteria:**
+  - [ ] Architecture diagrams identify mobile, web, backend, storage, and external integrations.
+  - [ ] ERD and table/field constraints cover approved user-owned records.
+  - [ ] Supabase Auth and RLS design protects all private records.
+  - [ ] Offline queue and same-field conflict behavior are defined without implementation duplication.
+
+### T12.3
+**Exact title:** `[Task] Create system architecture and process diagrams`
+
+**Description:** Document the charter-required system architecture and process/system flow diagrams.
+
+- **Issue type:** Task
+- **Labels:** `task`, `documentation`, `backend`, `frontend`, `priority: high`
+- **Milestone:** `System Design`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 2 – System Design
+- **Parent epic:** E12
+- **Dependencies:** F12.2
+- **Acceptance criteria:**
+  - [ ] Architecture and flow diagrams identify approved components and trust boundaries.
+  - [ ] Android, iOS, web, Supabase, and online-only integrations are represented.
+  - [ ] Diagrams are consistent with the implementation backlog.
+
+### T12.4
+**Exact title:** `[Task] Create database schema, ERD, and RLS design`
+
+**Description:** Specify the PostgreSQL tables, relationships, constraints, ownership, Supabase Auth, RLS, Storage, and synchronization fields required by the charter.
+
+- **Issue type:** Task
+- **Labels:** `task`, `documentation`, `database`, `backend`, `priority: high`
+- **Milestone:** `System Design`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 2 – System Design
+- **Parent epic:** E12
+- **Dependencies:** F12.2
+- **Acceptance criteria:**
+  - [ ] Schema and ERD include approved profiles, products, routines, adherence, journal metadata, purchase, usage, and photo references.
+  - [ ] Account ownership and RLS are specified for every private record.
+  - [ ] Offline queue/conflict fields and synchronization constraints are represented.
+
+### F12.3
+**Exact title:** `[Feature] Complete UI, integration, and offline design`
+
+**Description:** Complete charter-required wireframes, Figma prototypes, design-system and navigation decisions, external-integration specifications, and offline/conflict design.
+
+- **Issue type:** Feature
+- **Labels:** `feature`, `documentation`, `frontend`, `mobile`, `web`, `integration`, `priority: high`
+- **Milestone:** `System Design`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 2 – System Design
+- **Parent epic:** E12
+- **Dependencies:** F12.1
+- **Acceptance criteria:**
+  - [ ] Mobile and web wireframes cover approved core workflows.
+  - [ ] Figma prototype, design system, navigation, responsive behavior, and theme states are documented.
+  - [ ] Weather, AI, OCR, and ingredient-source API decisions are documented as proposed or TBD.
+  - [ ] Offline synchronization and conflict-resolution behavior are approved.
+
+### T12.5
+**Exact title:** `[Task] Create wireframes, Figma prototypes, and design system`
+
+**Description:** Prepare the charter-required mobile/web wireframes, high-fidelity prototype, typography, colors, spacing, reusable components, navigation, and responsive layouts.
+
+- **Issue type:** Task
+- **Labels:** `task`, `documentation`, `frontend`, `mobile`, `web`, `accessibility`, `priority: medium`
+- **Milestone:** `System Design`
+- **Priority:** Medium
+- **Requirement IDs:** Charter Milestone 2 – System Design
+- **Parent epic:** E12
+- **Dependencies:** F12.3
+- **Acceptance criteria:**
+  - [ ] Wireframes and prototype cover core mobile and web workflows.
+  - [ ] Design system and navigation include mobile, tablet, and desktop layouts.
+  - [ ] Light, dark, and system themes and accessibility states are represented.
+
+### T12.6
+**Exact title:** `[Task] Design offline synchronization and conflict resolution`
+
+**Description:** Specify cached inventory, saved routines, loaded journal entries, offline completion/skips and journal notes, queued synchronization, status states, independent merge, and same-field user resolution.
+
+- **Issue type:** Task
+- **Labels:** `task`, `documentation`, `database`, `backend`, `mobile`, `web`, `priority: high`
+- **Milestone:** `System Design`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 2 – System Design; Charter Offline Behavior
+- **Parent epic:** E12
+- **Dependencies:** F12.2
+- **Acceptance criteria:**
+  - [ ] Offline cached-data and offline-action boundaries match the charter.
+  - [ ] Pending, synchronized, retry, failure, merge, and conflict states are specified.
+  - [ ] Weather, lookups, AI, and cloud synchronization are identified as online-only.
+
+### T12.7
+**Exact title:** `[Task] Review and approve the technical design`
+
+**Description:** Conduct the charter-required final system-design review across requirements, architecture, database, UI/UX, integrations, and offline behavior.
+
+- **Issue type:** Task
+- **Labels:** `task`, `documentation`, `priority: high`
+- **Milestone:** `System Design`
+- **Priority:** High
+- **Requirement IDs:** Charter Milestone 2 – System Design
+- **Parent epic:** E12
+- **Dependencies:** T12.3, T12.4, T12.5, T12.6
+- **Acceptance criteria:**
+  - [ ] All open design decisions are resolved or explicitly marked TBD.
+  - [ ] Design artifacts are internally consistent and traceable to requirements.
+  - [ ] Technical design review is recorded before development implementation begins.
 
 ## Epic 1 — Foundation, Accounts, and Profiles
 
@@ -769,7 +963,7 @@
 
 - **Issue type:** Feature
 - **Labels:** `feature`, `backend`, `database`, `priority: high`
-- **Milestone:** `Testing`
+- **Milestone:** `Development`
 - **Priority:** High
 - **Requirement IDs:** SEC-001, NFR-SE1
 - **Parent epic:** E10
@@ -809,11 +1003,30 @@
 - **Priority:** High
 - **Requirement IDs:** NFR-FS1, NFR-PE1, NFR-CO1, NFR-IC1, NFR-MA1, NFR-FL1
 - **Parent epic:** None
-- **Dependencies:** Epics 1–10
+- **Dependencies:** E12, Epics 1–10
 - **Acceptance criteria:**
   - [ ] Core workflows pass on approved platforms and browsers.
   - [ ] Accessibility and usability checks meet approved targets or record exceptions.
   - [ ] Performance and maintainability evidence is documented.
+
+### T11.0
+**Exact title:** `[Task] Configure Expo and React Native cross-platform foundation`
+
+**Description:** Establish the remaining charter-approved Expo, React Native, React Native Android/iOS, React Native Web, TypeScript, shared application structure, and platform environment configuration. The existing repository is a Next.js web application, so this task does not rewrite already completed web logic; it establishes the remaining shared mobile foundation.
+
+- **Issue type:** Task
+- **Labels:** `task`, `frontend`, `mobile`, `web`, `integration`, `priority: high`
+- **Milestone:** `Development`
+- **Priority:** High
+- **Requirement IDs:** NFR-CO1, NFR-FL1
+- **Parent epic:** E11
+- **Dependencies:** E12, T1.1
+- **Acceptance criteria:**
+  - [ ] Expo and React Native Android/iOS projects are configured from the approved charter stack.
+  - [ ] React Native Web can reuse the shared application structure.
+  - [ ] Shared authentication and backend environment variables are documented and kept out of source.
+  - [ ] Platform-specific configuration does not duplicate or remove the working Next.js web implementation.
+  - [ ] A documented startup/build check proves Android, iOS, and web targets can be opened or built in the agreed environment.
 
 ### F11.1
 **Exact title:** `[Feature] Complete Android, iOS, and web platform implementation`
@@ -826,7 +1039,7 @@
 - **Priority:** High
 - **Requirement IDs:** NFR-CO1, NFR-FL1
 - **Parent epic:** E11
-- **Dependencies:** E1–E9
+- **Dependencies:** T11.0, E1–E9
 - **Acceptance criteria:**
   - [ ] Shared core workflows operate on supported mobile and web targets.
   - [ ] Mobile, tablet, and desktop layouts remain usable.
@@ -911,7 +1124,7 @@
 - **Priority:** Medium
 - **Requirement IDs:** NFR-MA1
 - **Parent epic:** E11
-- **Dependencies:** E11
+- **Dependencies:** None
 - **Acceptance criteria:**
   - [ ] Code is organized into documented modules and services.
   - [ ] Setup instructions are reproducible.
@@ -1126,15 +1339,16 @@
 
 1. Confirm that no exact or overlapping issue exists.
 2. Confirm existing labels and milestones; do not create duplicates.
-3. Create all epic issues in E1–E11 order.
+3. Create E12 first, then epics E1–E11.
 4. Record each resulting epic issue number.
-5. Create features in F1.1 through F11.1 order, linking the correct parent epic.
-6. Create tasks immediately after their parent feature and before unrelated work.
-7. Create testing, documentation, and deployment issues after implementation issues.
-8. Add parent-child relationships using GitHub sub-issues or the repository-supported relationship mechanism.
-9. Add blocking dependencies using the actual GitHub issue numbers.
-10. Apply only existing labels and assign existing milestones.
-11. Add every issue to `CelestCare Development Board` if the board exists.
-12. Set the board Priority, Module, Milestone, Task Type, and Platform fields when supported.
-13. Review title, description, acceptance criteria, requirement IDs, and links before publication.
-14. Do not create bug issues because no verified bug exists.
+5. Create design features and tasks under E12 before implementation epics.
+6. Create features and tasks in the documented dependency order, linking the correct parent epic.
+7. Create tasks immediately after their parent feature and before unrelated work.
+8. Create testing, documentation, and deployment issues after implementation issues.
+9. Add parent-child relationships using GitHub sub-issues or the repository-supported relationship mechanism.
+10. Add blocking dependencies using the actual GitHub issue numbers.
+11. Apply only existing labels and assign existing milestones.
+12. Add every issue to `CelestCare Development Board` if the board exists.
+13. Set the board Priority, Module, Milestone, Task Type, and Platform fields when supported.
+14. Review title, description, acceptance criteria, requirement IDs, and links before publication.
+15. Do not create bug issues because no verified bug exists.

@@ -2,6 +2,20 @@
 
 No GitHub issues were created. The items below are publication-ready work packages.
 
+## Requirements and system design
+
+### F-021 Requirements analysis and traceability
+- Charter: Milestone 1 – Requirements Analysis
+- Tasks: user stories; use cases; acceptance criteria; feasibility; assumptions; constraints; risks; mitigation
+
+### F-022 Architecture and database design
+- Charter: Milestone 2 – System Design
+- Tasks: architecture diagram; process flow diagrams; database schema; ERD; Supabase Auth/RLS/Storage design
+
+### F-023 UI, integrations, and offline design
+- Charter: Milestone 2 – System Design
+- Tasks: wireframes; Figma prototype; design system; navigation; responsive behavior; provider integration design; offline queue/conflict design; final technical design review
+
 ## Foundation and accounts
 
 ### F-001 Account authentication
@@ -80,7 +94,11 @@ No GitHub issues were created. The items below are publication-ready work packag
 
 ### F-017 Cross-platform presentation
 - Requirements: NFR-CO1, NFR-FL1
-- Tasks: Expo/React Native/Web setup; shared design system; responsive layouts; themes
+- Tasks: shared design system; responsive layouts; themes; Android/iOS/web core workflow presentation
+
+### T-021 Expo and React Native cross-platform foundation
+- Requirements: NFR-CO1, NFR-FL1
+- Tasks: configure Expo; configure React Native Android/iOS; configure React Native Web; verify shared structure and environment configuration
 
 ### F-018 Security and privacy
 - Requirements: SEC-001, SEC-002, NFR-SE1

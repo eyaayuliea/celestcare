@@ -3,9 +3,12 @@
 ## Recommended sequence
 
 1. **Foundation and design**
-   - Confirm charter, architecture, environment, branches, and repository structure.
-   - Define database, authentication, RLS, API contracts, and cross-platform design.
-2. **Security and account foundation**
+   - Complete requirements analysis, user stories, use cases, feasibility, traceability, and charter approval.
+   - Complete architecture, ERD, Supabase/Auth/RLS, wireframes, Figma, offline, and provider design.
+   - Record and approve the technical design before implementation.
+2. **Cross-platform and account foundation**
+   - Configure Expo, React Native, React Native Android/iOS, React Native Web, TypeScript, and shared structure.
+   - Define shared authentication, backend, RLS, and platform environment configuration.
    - Design/configure Supabase Auth.
    - Implement hosted authentication.
    - Add authentication UI.
