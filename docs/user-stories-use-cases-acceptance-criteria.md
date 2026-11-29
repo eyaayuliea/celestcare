@@ -74,7 +74,7 @@ The charter identifies the solo project developer and course adviser/instructor 
 **Acceptance criteria**
 
 - **AC-010:** Given I choose to change my password, manage an uploaded photo, or delete an individual record, when the operation succeeds or fails, then the system reports the outcome and does not report a failed operation as complete.
-- **AC-011:** Given I request permanent account deletion, when the account-deletion confirmation is presented, then the account-deletion operation proceeds only after explicit confirmation; canceling that operation leaves the account undeleted.
+- **AC-011:** Given I request permanent account deletion, when CelestCare presents the confirmation, then deletion proceeds only after I explicitly confirm; canceling leaves the account undeleted. If confirmed deletion succeeds, CelestCare reports success and the deleted account can no longer be used to access CelestCare; if deletion fails, CelestCare reports failure without claiming deletion succeeded.
 - **AC-012:** Given I sign out, when sign-out completes, then the current authenticated session is ended; deletion and recovery/retention behavior is described only as actually implemented and approved.
 
 ### 4.2 Product inventory
@@ -259,6 +259,7 @@ The charter identifies the solo project developer and course adviser/instructor 
 - **AC-061:** Given I use the web application, when I review analytics or reports, then the available reporting includes inventory, routines/product usage history, adherence, journal, and expiration information; web-specific inventory filtering/sorting/bulk tools remain web-specific.
 - **AC-062:** Given report data is available, when I request an export, then the selected report can be exported in PDF, CSV, XLSX, or the existing JSON format and the resulting file represents the selected report data.
 - **AC-063:** Given report data is empty, unavailable, or export generation fails, when I request a report/export, then the system communicates the empty/error outcome and does not offer a success-shaped empty or invalid export.
+- **AC-080:** Given a requested export contains sensitive health-related records, when I request that export, then CelestCare requests confirmation before generating it and does not generate or provide the export unless I confirm.
 
 ### 4.8 Offline and synchronization
 
@@ -352,11 +353,11 @@ The charter identifies the solo project developer and course adviser/instructor 
 - **Preconditions:** The user is authenticated for changes to their own account and records.
 - **Main success flow:**
   1. The user chooses a password change, uploaded-photo management, individual-record deletion, sign-out, or account deletion.
-  2. CelestCare identifies the requested operation and its outcome.
+  2. CelestCare identifies the requested operation.
   3. For permanent account deletion, CelestCare requests explicit confirmation.
-  4. For account deletion, the user explicitly confirms the deletion request; the service processes the requested operation and CelestCare reports the result.
-- **Alternative and exception flows:** Canceling account deletion leaves the account undeleted; authorization or service failure is reported; sign-out ends the session only when it succeeds.
-- **Postconditions:** Only the confirmed, successful action is represented as complete. Retention and recovery behavior is not promised beyond an approved implementation.
+  4. For account deletion, the user confirms the request and the service processes it. If deletion succeeds, CelestCare reports success and the deleted account can no longer be used to access CelestCare; if it fails, CelestCare reports failure without claiming success. Other requested operations are processed and their results are reported.
+- **Alternative and exception flows:** Canceling account deletion leaves the account undeleted; authorization or service failure, including deletion failure, is reported without claiming completion; sign-out ends the session only when it succeeds.
+- **Postconditions:** Only a confirmed, successful action is represented as complete; after successful account deletion, the deleted account can no longer be used to access CelestCare. Retention and recovery behavior is not promised beyond an approved implementation.
 
 ### UC-04 — Create and maintain inventory
 
@@ -365,10 +366,10 @@ The charter identifies the solo project developer and course adviser/instructor 
 - **Related stories / requirements:** US-INV-01, US-INV-04; `INV-001`, `INV-004`.
 - **Preconditions:** The user can access inventory; for shared records, the user is authenticated.
 - **Main success flow:**
-  1. The user chooses to create, select, edit, or delete a product record.
-  2. The user enters or edits available product, category, quantity, unit, image, date, price, seller, and PAO values.
-  3. The user selects a predefined category or creates a custom category.
-  4. The user submits the create, edit, or delete action.
+  1. The user chooses to create a product, select an existing product to edit, or select an existing product to delete.
+  2. For create or edit only, the user enters or edits available product, quantity, unit, image, date, price, seller, and PAO values.
+  3. For create or edit only, the user selects a predefined category or creates a custom category.
+  4. The user submits the selected create, edit, or delete action.
   5. CelestCare validates and processes the action, then reports its result; a successful create or edit displays the saved record and any applicable state, while successful deletion reports success and the deleted product no longer appears as an active inventory record.
 - **Alternative and exception flows:** If the user cancels before submitting, the action is not reported as complete. Invalid values are identified. Create, edit, or delete failures are reported without claiming success or promising record retention/recovery behavior. Unknown dates remain unknown; warning thresholds are not inferred where no approved rule exists.
 - **Postconditions:** Only a successfully processed action is reported as complete; manufacturer expiration and estimated PAO remain distinct. Retention and recovery behavior is not inferred from a failed or canceled operation.
@@ -425,7 +426,7 @@ The charter identifies the solo project developer and course adviser/instructor 
   2. The user grants location permission or selects a city manually.
   3. CelestCare requests available weather fields from the selected provider.
   4. CelestCare displays the returned context and its availability.
-- **Alternative and exception flows:** Permission denial allows manual selection; provider failure, no city selection, or offline state is reported without claiming a live update.
+- **Alternative and exception flows:** Permission denial allows manual selection; provider failure, no city selection, or offline state is reported without claiming a live update. If current weather data is missing or stale, CelestCare communicates the limitation and uses baseline context instead of presenting stale weather as current.
 - **Postconditions:** Weather context is displayed only when returned; location permission remains optional.
 
 ### UC-09 — Request an educational explanation
@@ -518,8 +519,9 @@ The charter identifies the solo project developer and course adviser/instructor 
   1. The user selects available report or analytics content.
   2. The web application presents available inventory, routine/product usage, adherence, journal, or expiration information.
   3. The user requests PDF, CSV, XLSX, or existing JSON export.
-  4. CelestCare generates the selected format and reports the result.
-- **Alternative and exception flows:** Empty data and generation errors are communicated; unsupported or failed export is not represented as a valid file; only the user's authorized data is included.
+  4. If the selected report contains sensitive health-related records, CelestCare requests confirmation before generating the export.
+  5. CelestCare generates the selected format after any required confirmation is provided and reports the result.
+- **Alternative and exception flows:** If the user declines or cancels the sensitive-export confirmation, no export is generated. Empty data and generation errors are communicated; unsupported or failed export is not represented as a valid file; only the user's authorized data is included.
 - **Postconditions:** A successful export reflects the selected report data; no report is represented as a medical assessment.
 
 ### UC-16 — View and record approved offline data
@@ -566,7 +568,7 @@ The charter identifies the solo project developer and course adviser/instructor 
 
 ### 6.1 Story-level functional criteria
 
-The 79 unique story-criterion IDs (`AC-001`–`AC-079`) are listed under their respective stories in Section 4. Seventy-six criteria (`AC-001`–`AC-051` and `AC-055`–`AC-079`) describe intended user-observable behavior. `AC-052`–`AC-054` are decision gates for the provisional `TRACK-002` story only; they are not product tests, functional acceptance criteria, or evidence that spending-summary functionality is complete. The functional criteria include provider failures, invalid input, empty states, optional-permission denial, online-only limitations, explicit user confirmations, and offline/reconnection handling where these behaviors are within the approved baseline.
+The 80 unique story-criterion IDs (`AC-001`–`AC-080`) are listed under their respective stories in Section 4. Seventy-seven criteria (`AC-001`–`AC-051` and `AC-055`–`AC-080`) describe intended user-observable behavior. `AC-052`–`AC-054` are decision gates for the provisional `TRACK-002` story only; they are not product tests, functional acceptance criteria, or evidence that spending-summary functionality is complete. The functional criteria include provider failures, invalid input, empty states, optional-permission denial, online-only limitations, explicit user confirmations, and offline/reconnection handling where these behaviors are within the approved baseline.
 
 `TRACK-002` remains a decision-gated exception: its charter inclusion is distinct from its unresolved calculation behavior and implementation mapping. No numerical spending behavior can receive functional acceptance until the decisions in Section 7 are approved.
 
@@ -628,7 +630,7 @@ These are quality outcomes, not interactive use cases. Targets are planning base
 | `TRACK-002` | US-TRK-02 (provisional) | Not mapped: detailed behavior unresolved | AC-052–AC-054 (decision gates only; not functional acceptance) |
 | `DASH-001` | US-DASH-01 | UC-14 | AC-058–AC-060 |
 | `NOTIFY-001` | US-NOT-01 | UC-13 | AC-055–AC-057 |
-| `WEB-001` | US-WEB-01 | UC-15 | AC-061–AC-063 |
+| `WEB-001` | US-WEB-01 | UC-15 | AC-061–AC-063, AC-080 |
 | `OFFLINE-001` | US-OFF-01 | UC-10, UC-11, UC-16 | AC-064–AC-066 |
 | `SYNC-001` | US-SYNC-01 | UC-17 | AC-067–AC-069 |
 | `THEME-001` | US-THEME-01 | UC-18 | AC-076–AC-078 |
