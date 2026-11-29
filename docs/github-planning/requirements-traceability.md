@@ -1,42 +1,51 @@
 # CelestCare Requirements Traceability
 
-The GitHub Issue column contains placeholder backlog IDs or `Pending issue creation`; no GitHub issue numbers are claimed.
+The detailed, source-linked baseline is in [requirements-analysis.md](../requirements-analysis.md). This file is the concise status and issue-mapping index. Implementation status is platform-qualified; planned testing issues are not completed test evidence.
 
-| Requirement ID | Charter requirement | Existing implementation | Status | Remaining work | GitHub issue |
-|---|---|---|---|---|---|
-| AUTH-001 | Register and sign in with one account | Not hosted in the current app | NOT IMPLEMENTED | Account, session, and password workflows | Manual backlog |
-| AUTH-002 | Google sign-in and verification/reset flows | Not implemented | NOT IMPLEMENTED | Provider integration and tests | Manual backlog |
-| PROFILE-001 | Profile, preferences, privacy, and account management | Local profile/onboarding exists | PARTIALLY IMPLEMENTED | Hosted profile and account controls | Manual backlog |
-| ACCOUNT-001 | Change password, manage uploaded photos, delete individual records, permanently delete account with confirmation, and sign out | Local deletion/export and sign-out behavior is incomplete or absent | NOT IMPLEMENTED for hosted account lifecycle | Hosted account lifecycle and photo/record deletion controls | [F1.1], [F1.2] |
-| INV-001 | Product CRUD and categories | Shelf add/edit/detail flows | FULLY IMPLEMENTED for web/local data | Cross-platform and hosted inventory | Manual backlog |
-| INV-002 | Label photo and reviewed text extraction | Label photo/upload not implemented | NOT IMPLEMENTED | OCR provider and review workflow | Manual backlog |
-| INV-003 | Ingredient provenance/completeness/verification | Stored ingredient records and normalization | PARTIALLY IMPLEMENTED | Metadata and source verification UI | Manual backlog |
-| INV-004 | Expiration, PAO, quantity, and states | Implemented in product models/UI | NEEDS TESTING | Cross-platform and hosted persistence tests | Manual backlog |
-| SAFETY-001 | Recorded allergy and ingredient conflicts | Deterministic allergy and compatibility rules | FULLY IMPLEMENTED / NEEDS CROSS-PLATFORM TESTING | Integration with hosted data and mobile UI | Manual backlog |
-| SAFETY-002 | Incomplete information is never inferred safe | Unknown and incomplete states in safety model | FULLY IMPLEMENTED | Preserve across provider and mobile flows | Manual backlog |
-| ROUTINE-001 | Rule-based short AM/PM routines | Routine optimizer implemented | NEEDS TESTING | Hosted account/platform integration | Manual backlog |
-| ROUTINE-002 | Activity context and customization | Routine studio and goal contexts exist | PARTIALLY IMPLEMENTED | Hosted preferences and restore-default parity | Manual backlog |
-| AI-001 | AI explains only validated/retrieved information | Explanation and source-validation logic exists | NEEDS IMPROVEMENT | Approved provider, privacy validation, and grounding tests | Manual backlog |
-| WEATHER-001 | Weather context and manual city selection | Open-Meteo, cache, geolocation, and city search | NEEDS TESTING | Live mobile/browser integration and outage tests | Manual backlog |
-| JOURNAL-001 | Journal observations and optional photos | Local journal UI/persistence | PARTIALLY IMPLEMENTED | Photo storage and synchronization | Manual backlog |
-| ADHERENCE-001 | Completion, skipped steps, and history | Local adherence/routine state | PARTIALLY IMPLEMENTED | Long-term history and reports | Manual backlog |
-| TRACK-001 | Confirmed use, quantity, purchase, replenishment | Product state and quantity fields exist | PARTIALLY IMPLEMENTED | Confirmed-use/replenishment workflow | Manual backlog |
-| DASH-001 | Today AM/PM routines, activity context, progress, inventory summary, expiry alerts, warnings, recent journal, and weekly adherence summary | Separate local screens exist, but no combined charter dashboard is verified | PARTIALLY IMPLEMENTED | Hosted cross-platform dashboard integration | [F6.4] |
-| NOTIFY-001 | In-app and supported platform notifications | Not implemented | NOT IMPLEMENTED | Notification design, preferences, and platform support | Manual backlog |
-| WEB-001 | Web analytics, reports, filters, and exports | Basic web views and JSON export | NOT IMPLEMENTED for advanced scope | Analytics, filtering, PDF/CSV/XLSX reports | Manual backlog |
-| OFFLINE-001 | View synchronized inventory, saved AM/PM routines, and loaded journal entries offline; record routine completion/skips and journal notes | IndexedDB local data exists | NEEDS TESTING | Hosted sync cache and mobile parity for [F9.1]; verify with [TEST-2] | [F9.1], [TEST-2] |
-| SYNC-001 | Automatically sync queued supported entries on reconnection; pending/synchronized/retry/failure states; independent merge; same-field user resolution | Not implemented | NOT IMPLEMENTED | Backend queue, reconnection sync, conflict resolution, and interruption tests | [F9.2], [TEST-2] |
-| THEME-001 | Light, dark, and system themes persist | Theme toggle exists | NEEDS TESTING | Verify system mode and persistence | Manual backlog |
-| SEC-001 | RLS/private records/authorization | No hosted backend or RLS implementation | NOT IMPLEMENTED | Supabase RLS and cross-account tests | Manual backlog |
-| SEC-002 | Secrets excluded from client code | Environment template exists; no secrets detected | NEEDS TESTING | Secret scanning and deployment review | Manual backlog |
-| NFR-FS1 | Core functional acceptance tests pass | Unit and demo E2E coverage exists | NEEDS TESTING | Hosted workflows and full traceability suite | Manual backlog |
-| NFR-PE1 | 2/5/10-second performance targets | No performance evidence | NEEDS TESTING | Device, dataset, network, and timed tests | Manual backlog |
-| NFR-CO1 | Supported Android/iOS versions and major browsers | Web only; responsive Next.js UI | NOT IMPLEMENTED | Native/mobile parity and browser matrix | Manual backlog |
-| NFR-IC1 | 80% core-task usability and accessible UI | No formal usability study | NEEDS TESTING | Usability and accessibility evaluation | Manual backlog |
-| NFR-RE1 | No critical data-loss or cross-account defects | IndexedDB and unit/persistence tests | NEEDS TESTING | Offline recovery and synchronization tests | Manual backlog |
-| NFR-SE1 | RLS, security, secret, confirmation controls | No hosted backend/RLS | NOT IMPLEMENTED | Backend authorization and security test plan | Manual backlog |
-| NFR-MA1 | Modular code, docs, setup, and business rules | Modular app and safety docs exist | NEEDS IMPROVEMENT | Architecture and setup documentation | Manual backlog |
-| NFR-FL1 | Android, iOS, web, themes | Web implementation only | NOT IMPLEMENTED | Expo/React Native/Web shared implementation | Manual backlog |
-| M1-001 | Requirements Analysis deliverables: background, purpose, scope, users, functional/non-functional requirements, stories, acceptance criteria, use cases, feasibility, risks, assumptions, technologies | Planning documents cover part of the milestone but the charter deliverables are not consolidated as backlog artifacts | NEEDS DOCUMENTATION | Complete [F12.1] and its requirements tasks | [F12.1], [T12.1], [T12.2] |
-| M2-001 | System Design deliverables: architecture, ERD, database, Supabase/Auth/RLS, flowcharts, wireframes, Figma, design system, navigation, integration, offline/conflict design, technical design review | Project planning includes some design descriptions but charter artifacts are not all present | NEEDS DOCUMENTATION | Complete architecture, database, UI/UX, integration, and offline design under [E12] | [F12.2], [F12.3], [T12.3], [T12.4], [T12.5], [T12.6], [T12.7] |
-| PLATFORM-001 | Expo, React Native Android/iOS, React Native Web, TypeScript, and shared application structure | Existing application is Next.js web; no Expo/RN foundation found in the repository | NOT IMPLEMENTED | Establish the remaining charter-approved shared foundation without replacing the existing web implementation | [T11.0] |
+Issue-reference categories are separate:
+
+- **Implementation:** Feature/Task issues that implement a requirement.
+- **Validation/testing:** issues that verify it; these are not implementation mappings.
+- **Supporting/review:** documentation or review work; these are not implementation mappings.
+
+| ID | Requirement | Charter source | Scope | Status | Implementation issues | Validation/testing | Supporting/review; gap |
+|---|---|---|---|---|---|---|---|
+| AUTH-001 | Account registration/sign-in | II.A.1; III.M3.3 | Included | Planned/not implemented (hosted) | #16, #17 (explicit ID) | #65, #63 | README; hosted auth absent |
+| AUTH-002 | Google, verification, reset | II.A.1; III.M3.3 | Included | Planned/not implemented | #16, #17 (explicit ID) | #65, #63 | Provider integration absent |
+| PROFILE-001 | Profile/preferences/privacy | II.A.2; II.D.4 | Included | Partially implemented (local) | #18, #19 (explicit ID) | No profile-preference-specific validation issue identified | Hosted parity absent |
+| ACCOUNT-001 | Account lifecycle/deletion | II.A.20; II.H | Included | Partially implemented (local only) | #17, #18 (scope-based; live bodies omit ID) | #65 auth/private-access aspects | No dedicated lifecycle test |
+| INV-001 | Inventory/categories | II.A.3-4; III.M3.5 | Included | Partially implemented (local web) | #21, #22 (explicit ID) | #63 inventory acceptance; #67 **general regression/defect-retest coverage only** | Hosted/cross-platform pending |
+| INV-002 | Label extraction/review | II.A.3; II.D.6; III.M3.6 | Included | Planned/not implemented | #23, #24 (explicit ID) | #67 **general regression/defect-retest coverage only** | No dedicated label-extraction validation; no OCR engine; provider TBD |
+| INV-003 | Ingredient provenance/completeness | II.A.10; II.D.7 | Included | Partially implemented | #25 (explicit ID) | #67 **general regression/defect-retest coverage only** | No dedicated provenance/completeness validation; metadata/UI gap |
+| INV-004 | Expiration/PAO/quantity/state | II.A.5-6 | Included | Unverified/needs testing | #26 (explicit ID) | #27 warning thresholds; #63 broad inventory/warning acceptance; #67 **general regression/defect-retest coverage only** | #27 is validation |
+| SAFETY-001 | Recorded allergy/conflict checks | II.A.10; II.B.1-7; III.M3.9 | Included | Implemented locally; hosted/platform unverified | #29 (explicit ID) | #31; #63 warning-workflow acceptance only; #67 **general regression/defect-retest coverage only** | Preserve deterministic rules |
+| SAFETY-002 | Unknown data is not safe | II.A.10; II.B.4-5 | Included | Implemented locally; hosted/platform unverified | #23, #29 (explicit ID) | #31; #63 broad warning-workflow acceptance only, not a dedicated incomplete-data test; #67 **general regression/defect-retest coverage only** | Safety model |
+| ROUTINE-001 | Rule-based AM/PM routines | II.A.7; II.B | Included | Implemented locally; hosted/platform unverified | #30 (explicit ID) | #31; #63 routine-workflow acceptance; #67 **general regression/defect-retest coverage only** | Eligibility stays rule-based |
+| ROUTINE-002 | Context/customization | II.A.8-9 | Included | Partially implemented (local) | #32 (explicit ID) | #63 general routine-workflow acceptance only; #67 **general regression/defect-retest coverage only** | No dedicated customization test |
+| AI-001 | Grounded educational explanations | II.A.11; II.B.2-3; II.D.9; conflicting II.C.7 | Included online; unavailable offline | Partially implemented; provider absent | #34, #35 (explicit ID) | #66 | Gemini candidate only; II.C.7 conflict |
+| WEATHER-001 | Weather context/fallback | II.A.12; II.D.10; II.G.2 | Included online; weather updates unavailable offline | Partially implemented; mobile unverified | #37 (explicit ID) | #38, #66 | Data sources; live call dated 2026-10-19 |
+| JOURNAL-001 | Journal/photos | II.A.13; II.D.11; III.M3.15 | Included | Partially implemented (local) | #41 (explicit ID) | #63 journal-workflow acceptance; #67 **general regression/defect-retest coverage only** | Photos remain local |
+| ADHERENCE-001 | Completion/skips/history | II.A.14; II.D.11; III.M3.14 | Included | Partially implemented (local) | #40 (explicit ID) | #63 adherence-workflow acceptance; #67 **general regression/defect-retest coverage only** | Hosted history pending |
+| TRACK-001 | Confirmed use/purchase/replenishment | II.A.6, II.A.17; II.B.6; II.C.5 | Included | Partially implemented | #26, #42 (explicit ID) | #27 inventory-warning thresholds only; #67 **general regression/defect-retest coverage only** | No dedicated confirmed-use/purchase/replenishment validation; #42 retains three criteria |
+| TRACK-002 | Spending summaries | II.A.17 | Included | Planned/not implemented | **Unresolved** | None assigned | Do not map to #42, #44, or #45 |
+| DASH-001 | Combined dashboard | II.A.15; II.D.13 | Included | Partially implemented (local screens) | #56 (explicit ID) | #59 performance | Combined dashboard unverified |
+| NOTIFY-001 | Notifications/reminders | II.A.16; II.D.12 | Included | Planned/not implemented | #26 (replenishment reminder trigger and selected/stored preference); #47 (in-app and supported platform/browser notification delivery, permissions, sensitive-content handling, and notification history); explicit ID references; both planned, not completed functionality | No dedicated issue; #67 **general regression/defect-retest coverage only** | These implementation issues overlap on replenishment events; scheduling/history/preferences need verification |
+| WEB-001 | Analytics/reports/exports | II.A.18; II.D.2/13 | Included | Partially implemented (basic web/JSON) | #44, #45 (explicit ID) | #59 report-performance validation; #60 cross-platform export-workflow testing only | #60 does not verify PDF/CSV/XLSX format compatibility, contents, or format-specific behavior; no dedicated format-compatibility test issue is assigned |
+| OFFLINE-001 | Offline viewing/entry | II.A.19; II.F | Included | Partially implemented; hosted/mobile unverified | #49 (explicit ID) | #64 | Keep separate from sync |
+| SYNC-001 | Reconnection sync/conflicts | II.A.19; II.F; conflicting II.C.7 | Included online; unavailable offline | Planned/not implemented | #50 (explicit ID) | #64; #67 **general regression/defect-retest coverage only** | Cloud sync disabled |
+| THEME-001 | Theme persistence | II.H interface requirements; III.M3.22 | Included | Unverified/needs testing | None | #58 validation only | Local toggle is evidence, not issue mapping |
+| SEC-001 | RLS/private-record access | II.E; II.H; III.M3.23 | Included | Planned/not implemented | #19, #52 (explicit ID) | #65 | No hosted RLS |
+| SEC-002 | Secret handling | II.G server-side key rule; III.M5.5 | Included | Unverified/needs testing | None confirmed; #18 tag does not match its scope | #53 security verification | #69 supporting documentation |
+| NFR-FS1 | Functional suitability | II.H; III.M4 | Included | Unverified/needs testing | None (quality outcome) | #59; #63; #67 **general regression/defect-retest coverage only** (validation references only) | Recorded tests do not prove full coverage |
+| NFR-PE1 | Performance targets | II.H | Included; targets proposed | Unverified/needs testing | None | #59 validation only | 2/5/10 seconds not measured |
+| NFR-CO1 | Compatibility | II.H; III.M4.15-16 | Included | Partially implemented (web only) | #55, #57 (explicit ID) | #60 | Mobile matrix absent |
+| NFR-IC1 | Usability/accessibility | II.H; III.M4.17 | Included; usability target proposed | Unverified/needs testing | None | #61 validation only | No study/80% result |
+| NFR-RE1 | Reliability/data-loss outcome | II.H; II.F; III.M4.14/19 | Included | Unverified/needs testing | #50 (explicit ID) | #64; #67 **general regression/defect-retest coverage only** | Distinct from offline and sync requirements |
+| NFR-SE1 | Security quality | II.E; II.H; III.M4.3/18 | Included | Planned/not implemented (hosted) | #52 (explicit ID) | #53, #65 | RLS absent |
+| NFR-MA1 | Maintainability/documentation | II.H; III.M5.9 | Included | Partially implemented | None confirmed | #62 review | #68, #69 supporting documentation |
+| NFR-FL1 | Shared platform/flexibility | II.H | Included | Partially implemented (web only) | #55, #57 (explicit ID) | #58 validation only | Keep distinct from CO1/THEME/PLATFORM |
+| M1-001 | Requirements Analysis deliverables | Section III, Milestone 1, deliverables 1-10 | Included project deliverable | Partially implemented | #4, #7, #8 (milestone reference) | No product test | Baseline drafted; #7 stories, #8 feasibility, and remaining milestone review/approval work are outstanding |
+| M2-001 | System Design deliverables | Section III, Milestone 2, deliverables 1-12 | Included project deliverable | Partially implemented | #5, #6, #9-#12 (milestone reference) | No product test | #13 review; #68 docs |
+| PLATFORM-001 | Shared mobile/web foundation | Project scope; II.D.1-2; III.M3.2/24 | Included | Planned/not implemented | #55, #57 (scope-based; live bodies omit ID) | #60; #58 theme/responsive | Next.js web only |
+
+The status labels describe verified repository evidence and do not imply issue completion. Full evidence, safety/offline constraints, provider decision states, charter conflicts, and source-level detail are in the detailed baseline.
