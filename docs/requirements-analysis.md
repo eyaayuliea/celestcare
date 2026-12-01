@@ -181,7 +181,7 @@ The [Safety Model](SAFETY_MODEL.md), [Known Limitations](KNOWN_LIMITATIONS.md), 
 Technology decisions are not behavioral requirements and do not establish implementation:
 
 - **Supabase/PostgreSQL/Auth/Storage/RLS:** selected stack in the charter; configuration and hosted implementation are pending. README says cloud sync is disabled and Supabase fields should remain blank.
-- **Open-Meteo:** selected weather provider subject to terms, attribution, limits, and validation. A local integration exists; the documented live call is dated 2026-10-19.
+- **Open-Meteo:** candidate pending validation. A local integration exists; the documented live call is dated 2026-10-19. Existing use does not establish final target-provider approval.
 - **Gemini:** candidate only; model/tier selection and privacy review are not finalized.
 - **OCR/label extraction:** provider and approach are TBD; extracted text requires user review.
 - **Product/ingredient information sources:** specific sources and access terms are TBD; the repository has no product-database lookup and does not scrape sites.

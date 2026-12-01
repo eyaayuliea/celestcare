@@ -46,7 +46,7 @@ Status labels are: **Existing**, **Planned**, **Proposed**, **Candidate**, and *
 | Local deterministic skincare and routine rules | **Existing** | Local implementation evidence only; shared-platform parity is not established. |
 | Shared-platform data-access and synchronization boundaries | **Proposed** | Design in this document; no sync implementation is evidenced. |
 | Private cloud storage for user photos | **Planned** | Charter target; current photos remain local and are not uploaded. |
-| Open-Meteo | **Existing** locally; **Selected** subject to terms and validation | Current web integration exists. Endpoints, terms, attribution, limits, and platform behavior require validation. |
+| Open-Meteo | **Candidate pending validation; existing locally** | Current web integration exists. Validate endpoints, terms, attribution, limits, and platform behavior before target-provider approval. |
 | Google Gemini API | **Candidate** | Not a finalized provider or model; prototype, cost, privacy, and grounding review remain. |
 | OCR/label extraction provider and approach | **TBD** | User review before saving extracted text remains required. |
 | Product/ingredient information sources | **TBD** | No product-database lookup exists; sources and access terms are undecided. |
@@ -102,7 +102,7 @@ flowchart LR
   Supabase --> Storage["Private Supabase Storage"]
 
   Domain -. "online only; evaluated context only" .-> AI["AI explanation adapter<br/>Gemini is a candidate"]
-  UI -. "online only; permission-aware location" .-> Weather["Open-Meteo<br/>selected subject to validation"]
+  UI -. "online only; permission-aware location" .-> Weather["Open-Meteo<br/>candidate pending validation"]
   UI -. "online only; provider TBD" .-> OCR["OCR / label extraction"]
   Repo -. "online lookup; sources TBD" .-> Catalog["Product / ingredient information sources"]
 ```
@@ -116,7 +116,7 @@ The AI, OCR, and product-information boxes identify integration boundaries, not 
 3. **Repositories:** validate and persist domain records locally first where the approved offline workflow applies; queue supported mutations with stable client-generated IDs; submit authenticated changes; surface pending, acknowledged, retry, failure, and conflict states. UI code must not implement owner authorization by filtering alone.
 4. **Supabase data boundary:** authenticated clients use the Supabase API with the user's session. PostgreSQL RLS authorizes every private read and write. The public/anonymous client key is not an authorization mechanism. A service-role key must never be embedded in a client. Any privileged server function must authenticate the user, validate ownership, and restrict its operation.
 5. **Storage boundary:** the client uploads/downloads only through private Storage policies and owner-scoped paths. A private bucket and object policy must prevent cross-account access. Signed URLs, if used, must be short-lived and issued only after authorization.
-6. **External adapters:** Open-Meteo is a selected weather provider subject to current terms, attribution, limits, and service validation. Gemini remains a candidate; OCR and product/ingredient sources remain TBD. External integrations must return explicit failures and must not fabricate successful data.
+6. **External adapters:** Open-Meteo is a candidate pending validation of current terms, attribution, limits, and service behavior. Gemini remains a candidate; OCR and product/ingredient sources remain TBD. External integrations must return explicit failures and must not fabricate successful data.
 
 ### 3.3 Identity, ownership, and Row Level Security
 
@@ -279,7 +279,7 @@ Weather updates, online ingredient lookup, AI explanations, and cloud synchroniz
 |---|---|---|
 | Expo / React Native / React Native Web / TypeScript | **Planned** | Charter-selected shared implementation baseline for Android, iOS, and web; migration and platform validation pending. |
 | Supabase Auth / PostgreSQL / Storage / RLS | **Planned** | Charter-selected; hosted configuration, schema, policies, Storage rules, and authorization tests pending. |
-| Open-Meteo | **Existing locally; Selected subject to validation** | Existing web weather integration. Revalidate terms, attribution, limits, endpoint behavior, outages, location privacy, and stale/missing-data fallback before release. |
+| Open-Meteo | **Candidate pending validation; existing locally** | Existing web weather integration. Revalidate terms, attribution, limits, endpoint behavior, outages, location privacy, and stale/missing-data fallback before target-provider approval. |
 | Google Gemini API | **Candidate** | Candidate for grounded educational explanations only. Final provider/model/tier, privacy terms, cost, server-side key handling, and output validation are undecided. |
 | OCR / label extraction | **TBD** | Provider and approach not selected. Extracted data remains provisional and requires user review/correction before saving or influencing rules. |
 | Product/ingredient information sources | **TBD** | No product-database lookup is implemented. Specific sources, access terms, provenance, coverage, and update process need approval. |
