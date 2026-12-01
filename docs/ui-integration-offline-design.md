@@ -582,16 +582,22 @@ strategy only; it does not claim that authentication is currently implemented.
 
 #### Issue ownership and implementation boundary
 
-- **Issue #15** defines the Supabase provider configuration, environment
-  strategy, redirect and session design, and setup prerequisites. It does not
-  implement the auth client, callback routes, shared-account behavior, or
-  authentication screens.
-- **Issue #16** owns implementation of shared account authentication.
+- **Issue #15** defines and configures the Supabase provider and development
+  environment prerequisites, public environment-variable requirements,
+  redirect behavior, and session lifecycle requirements. It does not own
+  runtime authentication, refresh, logout, callback routes, shared-account
+  behavior, or authentication screens.
+- **Issue #16** owns the shared/web authentication client and callback routes,
+  plus the session lifecycle, including persistence, refresh, expiration
+  handling, logout, and runtime verification for that layer. It does not own
+  native-specific session storage or lifecycle integration.
 - **Issue #17** owns authentication screens and their user-facing
   registration, sign-in, and recovery flows.
 - **Issue #55** owns the Expo/React Native cross-platform foundation and
-  native platform integration. Issue #15 does not implement Android or iOS
-  authentication or native session storage.
+  native authentication integration, secure platform-appropriate session
+  storage, persistence, refresh, expiration handling, logout, and native
+  lifecycle verification. It does not duplicate the shared/web authentication
+  implementation.
 
 #### Provider configuration
 
@@ -747,9 +753,10 @@ public environment values are configured, and the project uses default email
 delivery for development. The repository still has no Supabase client,
 callback routes, or auth UI; no runtime authentication, refresh, or logout
 behavior has been verified. Production provisioning is deferred. The
-following manual verification is required after the relevant auth
-implementation and environment setup; it is not evidence that the behavior
-already works:
+following manual verification is owned by Issue #16 for the web/shared layer
+and Issue #55 for native platforms, after the relevant implementation and
+environment setup. Issue #15 records the requirements and verification plan
+only; this plan is not evidence that the behavior already works:
 
 1. In a non-production project, establish a valid test-user session on two
    clients. Complete email confirmation as required, then verify the target
