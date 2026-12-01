@@ -83,7 +83,7 @@ Epics are organizational parents and are not listed as implementation evidence. 
 
 ### Evidence interpretation
 
-The [application audit](github-planning/application-audit.md) reports a Next.js web app with local IndexedDB, local profile/onboarding, deterministic safety and routine modules, weather handling, journal/adherence, and current automated checks. The [README](../README.md) says cloud sync is disabled and Supabase fields should remain blank. The [known limitations](KNOWN_LIMITATIONS.md) state that there is no hosted account, OCR engine, or product database. The [data-source notes](DATA_SOURCES.md) state that photos remain in IndexedDB and extracted ingredient text is unconfirmed until reviewed.
+The [application audit](github-planning/application-audit.md) reports a Next.js web app with local IndexedDB, local profile/onboarding, deterministic safety and routine modules, weather handling, journal/adherence, and current automated checks. The [README](../README.md) says cloud sync is disabled. Local development uses the `celestcare-dev` Supabase project and its public environment values, but the repository has no Supabase client integration or hosted account. The [known limitations](KNOWN_LIMITATIONS.md) state that there is no hosted account, OCR engine, or product database. The [data-source notes](DATA_SOURCES.md) state that photos remain in IndexedDB and extracted ingredient text is unconfirmed until reviewed.
 
 The [build record](../BUILD_STATUS.md) reports TypeScript, lint, build, 36 Vitest tests, and four Chromium E2E tests passing; it records its live Open-Meteo observation as occurring on 2026-10-19. These are recorded runs, not new runs for this baseline, and do not prove hosted behavior, device-camera behavior, clinical validity, or the charter's proposed quality targets. Relevant implementation evidence includes [lib/skincare](../lib/skincare/), [IndexedDB persistence](../lib/persistence/db.ts), [persistence tests](../lib/persistence/repository.test.ts), [weather client](../lib/weather/open-meteo.ts), and [demo E2E test](../e2e/demo.spec.ts).
 
@@ -180,7 +180,7 @@ The [Safety Model](SAFETY_MODEL.md), [Known Limitations](KNOWN_LIMITATIONS.md), 
 
 Technology decisions are not behavioral requirements and do not establish implementation:
 
-- **Supabase/PostgreSQL/Auth/Storage/RLS:** selected stack in the charter; configuration and hosted implementation are pending. README says cloud sync is disabled and Supabase fields should remain blank.
+- **Supabase/PostgreSQL/Auth/Storage/RLS:** selected stack in the charter; local development uses the `celestcare-dev` project and public environment values, but the application integration and hosted implementation are pending. The production project is deferred. README says cloud sync is disabled.
 - **Open-Meteo:** candidate pending validation. A local integration exists; the documented live call is dated 2026-10-19. Existing use does not establish final target-provider approval.
 - **Gemini:** candidate only; model/tier selection and privacy review are not finalized.
 - **OCR/label extraction:** provider and approach are TBD; extracted text requires user review.

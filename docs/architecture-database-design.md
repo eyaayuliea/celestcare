@@ -41,7 +41,7 @@ Status labels are: **Existing**, **Planned**, **Proposed**, **Candidate**, and *
 | Current demo database selection and seed data | **Existing** | Present in current provider; excluded from target and to be removed separately. |
 | Expo, React Native, React Native Web, and TypeScript shared foundation | **Planned** | Charter-selected target for Android, iOS, and web; migration is not complete. |
 | One local application database per device/install | **Proposed** | Required to support selected offline workflows; cross-platform storage technology and migration plan remain undecided. |
-| Supabase Auth, PostgreSQL, Storage, and RLS | **Planned** | Charter-selected; hosted configuration and implementation are pending. |
+| Supabase Auth, PostgreSQL, Storage, and RLS | **Planned** | The `celestcare-dev` project and local public environment values are in use. The production project is deferred; additional Auth flow configuration, application integration, schema, RLS, and Storage remain pending. |
 | Normalized owner-scoped schema in this document | **Proposed** | Design proposal, not a migration or created database. |
 | Local deterministic skincare and routine rules | **Existing** | Local implementation evidence only; shared-platform parity is not established. |
 | Shared-platform data-access and synchronization boundaries | **Proposed** | Design in this document; no sync implementation is evidenced. |
@@ -278,7 +278,7 @@ Weather updates, online ingredient lookup, AI explanations, and cloud synchroniz
 | Technology/service | Status | Architecture boundary and unresolved work |
 |---|---|---|
 | Expo / React Native / React Native Web / TypeScript | **Planned** | Charter-selected shared implementation baseline for Android, iOS, and web; migration and platform validation pending. |
-| Supabase Auth / PostgreSQL / Storage / RLS | **Planned** | Charter-selected; hosted configuration, schema, policies, Storage rules, and authorization tests pending. |
+| Supabase Auth / PostgreSQL / Storage / RLS | **Planned** | The `celestcare-dev` project and local public environment values are in use. The production project is deferred; additional Auth flow configuration, application integration, schema, RLS, Storage rules, and authorization tests remain pending. |
 | Open-Meteo | **Candidate pending validation; existing locally** | Existing web weather integration. Revalidate terms, attribution, limits, endpoint behavior, outages, location privacy, and stale/missing-data fallback before target-provider approval. |
 | Google Gemini API | **Candidate** | Candidate for grounded educational explanations only. Final provider/model/tier, privacy terms, cost, server-side key handling, and output validation are undecided. |
 | OCR / label extraction | **TBD** | Provider and approach not selected. Extracted data remains provisional and requires user review/correction before saving or influencing rules. |
@@ -370,12 +370,13 @@ The following items require approval or validation before implementation; this d
 2. Exact profile and preference field synchronization beyond the explicit shared-account records and AC-078 theme requirement; device-specific location and notification behavior.
 3. Account and individual-record deletion semantics, dependent-record handling, photo-object cleanup, deletion markers for offline devices, backup retention, and recovery guarantees. No cascade, soft-delete, or retention policy is selected.
 4. Conflict behavior for delete-versus-edit and nested collection/order changes; conflict/change-log retention and cleanup.
-5. Supabase Auth methods and environment-separation strategy are specified in
+5. Supabase Auth methods and environment strategy are specified in
    [the UI/integration design, §9.1](ui-integration-offline-design.md#91-authentication).
-   Provisioning separate projects, applying dashboard/provider and deployment
-   settings, supplying real environment values, schema migrations, RLS policy
-   implementation, Storage bucket settings, and security verification remain
-   pending.
+   `celestcare-dev` is the current development project; provisioning a
+   production project is deferred. Before production use, create a separate
+   project with distinct values. Production values and dashboard/deployment
+   settings, schema migrations, RLS policy implementation, Storage bucket
+   settings, and security verification remain pending.
 6. Open-Meteo terms, attribution, limits, endpoint validation, outage behavior, and final client/server placement.
 7. AI provider, model/tier, cost, privacy review, server-side integration, and grounding validation. Gemini remains a candidate.
 8. OCR provider/approach and accuracy validation; all extracted product/ingredient fields require user review.
