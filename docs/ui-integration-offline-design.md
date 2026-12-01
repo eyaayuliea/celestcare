@@ -111,7 +111,7 @@ The following remain proposed or unresolved unless separately implemented and va
 | Photos | Label and journal photos may be stored locally in IndexedDB | Cloud upload and synchronization are not implemented |
 | Weather | Open-Meteo parsing, cache, city search, and geolocation exist in the local web application | Open-Meteo is a candidate pending validation; existing use is not final target-provider approval |
 | AI | No confirmed production integration | Gemini is a candidate pending validation |
-| Cloud services | Hosted authentication and synchronization are not implemented; README states synchronization is disabled | Supabase Auth and PostgreSQL are selected target technologies. `celestcare-dev` and its local public environment values are in use; development uses default Supabase email delivery. Auth flows, schema, RLS, and synchronization are not implemented. Production project provisioning and deployment are deferred. |
+| Cloud services | Shared/web Supabase auth service, callback, and SSR session plumbing are implemented but not live-verified; synchronization remains disabled | Supabase Auth and PostgreSQL are selected target technologies. `celestcare-dev` and its local public environment values are in use; development uses default Supabase email delivery. Authentication UI and live flows, schema, RLS, and synchronization remain unimplemented or unverified. Production project provisioning and deployment are deferred. |
 | Figma | Approved design baseline is linked in §15 | Exactly four approved pages; Figma defines visual and interface baselines, not implementation status |
 | Data export | JSON export exists | PDF, CSV, and XLSX remain required target formats; expose each format only when its implementation is available |
 | Offline indicator | Browser connectivity is detected | Connectivity is not synchronization state or proof of successful synchronization |
@@ -548,7 +548,10 @@ Account and record deletion require clear confirmation steps.
 
 ### 9.1 Authentication
 
-Hosted authentication is a target feature, not a current implementation.
+The shared/web authentication service and Next.js SSR session plumbing are
+implemented. Authentication screens and user-facing flows remain owned by
+Issue #17, and no live Supabase authentication or production behavior has been
+verified.
 
 Confirmed authentication requirements include:
 
@@ -576,9 +579,12 @@ Supabase Auth is the selected provider. The `celestcare-dev` project and
 local public environment values are in use, and development uses Supabase's
 default email delivery. This confirms development configuration only, not
 successful authentication. A production project is deferred and has not been
-provisioned. Remaining Auth flow configuration, production values, and
-application integration remain pending. This section documents configuration
-strategy only; it does not claim that authentication is currently implemented.
+provisioned. The implementation status, service contract, callback behavior,
+and test instructions are documented in
+[Shared/Web Authentication Integration](authentication-integration.md).
+Authentication UI, private domain-resource authorization, live provider
+validation, and production values remain pending. This does not claim that
+live authentication is verified.
 
 #### Issue ownership and implementation boundary
 
@@ -624,13 +630,14 @@ strategy only; it does not claim that authentication is currently implemented.
   does not provide production isolation. Configure each project's Site URL and
   redirect allowlist with only its real application origins and required
   callback paths. For local development, use the actual local origin
-  (currently `http://localhost:3000`) and the callback path selected when the
-  auth routes are implemented. Production origins and callback paths remain
-  placeholders until hosting and the production project exist; do not invent
-  or allowlist wildcard production URLs.
+  (currently `http://localhost:3000`) and the implemented `/auth/callback`
+  path. Production origins and callback paths remain placeholders until
+  hosting and the production project exist; do not invent or allowlist
+  wildcard production URLs.
 - The development project currently uses Supabase's default email delivery.
-  Verify email confirmation, password/recovery templates, Site URL, and the
-  redirect allowlist before implementing those flows. Production dashboard
+  Development email confirmation, password-reset template, Site URL, and
+  redirect allowlist were verified as configuration prerequisites; this does
+  not verify email delivery or runtime callback behavior. Production dashboard
   settings and email delivery are not configured because the production
   project is deferred. Google OAuth is not configured; enable it only after
   its credentials are available. Dashboard and provider configuration is
@@ -639,8 +646,7 @@ strategy only; it does not claim that authentication is currently implemented.
 #### Environment strategy and key handling
 
 The current repository is a Next.js application. Its safe, blank template is
-`.env.example`; use the following public variables when the auth client is
-implemented:
+`.env.example`; the shared/web auth client reads only these public variables:
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=
@@ -658,8 +664,7 @@ may use `.env.production.local` only with those separate production values;
 separate environment files alone do not provide isolation. All `.env` and
 `.env.*` files are ignored except the safe `.env.example` template.
 
-The Supabase URL and publishable key (or legacy anon key, if that is what the
-project dashboard currently provides) are public client configuration, not
+The Supabase URL and publishable key are public client configuration, not
 authorization by themselves. Private data must be protected by the approved
 server-side authorization and Row Level Security policies. Never expose a
 service-role/secret key, database password, OAuth client secret, or other
@@ -690,22 +695,25 @@ or a native client/storage implementation before that foundation is selected.
   links must produce an explicit retry or recovery path without exposing
   credentials or account-existence information.
 
-The concrete callback routes and final application URLs are not implemented or
-selected here. Add only the exact development and production URLs to their
-respective Supabase allowlists once those routes and hosting values exist.
+The shared callback route is implemented at `/auth/callback`; the
+`/auth/verified` and `/auth/recovery` destinations remain owned by Issue #17.
+Add only the exact development and production URLs to their respective
+Supabase allowlists. Production URLs remain unset until hosting and the
+production project are approved.
 
 #### Session lifecycle and logout
 
 - Use the official Supabase JavaScript SDK for Auth operations and its
-  supported session persistence and automatic access-token refresh; do not
-  write custom token storage, cryptography, or refresh logic.
+  supported session persistence and refresh behavior; do not write custom
+  token storage, cryptography, or refresh logic.
 - A successful sign-in establishes the SDK session. The platform adapter must
   persist and restore that session according to the platform's supported
-  storage model. For the current Next.js App Router, use Supabase's
-  `@supabase/ssr` cookie-based browser/server clients and the matching
-  Next.js 15 `middleware.ts` refresh flow when web auth is implemented. For
-  native clients, select and validate platform-appropriate storage as part of
-  Issue #55 rather than assuming browser `localStorage` is suitable.
+  storage model. The current Next.js App Router uses Supabase's
+  `@supabase/ssr` cookie-based browser/server clients and Next.js 15
+  `middleware.ts` as its single refresh authority; browser background refresh
+  is disabled. For native clients, select and validate platform-appropriate
+  storage as part of Issue #55 rather than assuming browser `localStorage` is
+  suitable.
 - Session and access-token expiration follow the Supabase Auth settings for
   each project. No custom session timeout is approved here; retain reviewed
   provider defaults until a security requirement justifies a documented,
@@ -748,15 +756,15 @@ Official implementation references:
 
 #### Session and logout verification
 
-**Verification status:** not executed. The `celestcare-dev` project and local
-public environment values are configured, and the project uses default email
-delivery for development. The repository still has no Supabase client,
-callback routes, or auth UI; no runtime authentication, refresh, or logout
-behavior has been verified. Production provisioning is deferred. The
-following manual verification is owned by Issue #16 for the web/shared layer
-and Issue #55 for native platforms, after the relevant implementation and
-environment setup. Issue #15 records the requirements and verification plan
-only; this plan is not evidence that the behavior already works:
+**Verification status:** the shared/web implementation has local automated
+tests, but no live Supabase authentication, email delivery, OAuth, session
+refresh, or logout flow has been verified. The `celestcare-dev` project and
+local public environment values are configured, and the project uses default
+email delivery for development. Authentication UI and native implementation
+remain outside this work. Production provisioning is deferred. The following
+manual verification is owned by Issue #16 for the web/shared layer and Issue
+#55 for native platforms. Issue #15 records the configuration requirements
+only; local tests are not evidence of live provider behavior:
 
 1. In a non-production project, establish a valid test-user session on two
    clients. Complete email confirmation as required, then verify the target
@@ -1058,7 +1066,7 @@ Online ingredient lookups require internet access. Private account data access, 
 
 ### 11.5 Authentication and Cloud Services
 
-**Status:** Supabase Auth and PostgreSQL are selected target technologies. The `celestcare-dev` project and local public environment values are in use; development uses default Supabase email delivery. The production project is deferred. Auth flow configuration and application integration, schema, RLS, Storage, and synchronization remain unimplemented or unverified. This does not claim that authentication, PostgreSQL hosting, RLS policies, or synchronization are implemented.
+**Status:** Supabase Auth and PostgreSQL are selected target technologies. The `celestcare-dev` project and local public environment values are in use; development uses default Supabase email delivery. Shared/web authentication service and SSR session plumbing are implemented but not live-verified. Authentication UI, PostgreSQL schema, RLS, Storage, and synchronization remain unimplemented or unverified. The production project is deferred. This does not claim that live authentication, PostgreSQL hosting, RLS policies, or synchronization are implemented.
 
 The target architecture specifies:
 
