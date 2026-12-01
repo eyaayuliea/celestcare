@@ -577,8 +577,8 @@ local public environment values are in use, and development uses Supabase's
 default email delivery. This confirms development configuration only, not
 successful authentication. A production project is deferred and has not been
 provisioned. Remaining Auth flow configuration, production values, and
-application integration remain pending. This section does not claim that
-authentication is currently implemented.
+application integration remain pending. This section documents configuration
+strategy only; it does not claim that authentication is currently implemented.
 
 #### Issue ownership and implementation boundary
 
@@ -646,10 +646,11 @@ For local development, `.env.development.local` currently contains the
 This confirms environment loading only, not provider connectivity or Auth
 behavior. No production project or production values are configured. Do not
 copy development values into `.env.production.local` or production hosting
-settings. Once a separate production project is provisioned, configure its
-own URL and publishable key in the selected hosting provider; separate
-environment files alone do not provide isolation. All `.env` and `.env.*`
-files are ignored except the safe `.env.example` template.
+settings. Once a separate production project is provisioned, use its own URL
+and publishable key in the selected hosting provider. A local production build
+may use `.env.production.local` only with those separate production values;
+separate environment files alone do not provide isolation. All `.env` and
+`.env.*` files are ignored except the safe `.env.example` template.
 
 The Supabase URL and publishable key (or legacy anon key, if that is what the
 project dashboard currently provides) are public client configuration, not

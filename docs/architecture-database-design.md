@@ -373,7 +373,8 @@ The following items require approval or validation before implementation; this d
 5. Supabase Auth methods and environment strategy are specified in
    [the UI/integration design, §9.1](ui-integration-offline-design.md#91-authentication).
    `celestcare-dev` is the current development project; provisioning a
-   production project is deferred. Production values and dashboard/deployment
+   production project is deferred. Before production use, create a separate
+   project with distinct values. Production values and dashboard/deployment
    settings, schema migrations, RLS policy implementation, Storage bucket
    settings, and security verification remain pending.
 6. Open-Meteo terms, attribution, limits, endpoint validation, outage behavior, and final client/server placement.

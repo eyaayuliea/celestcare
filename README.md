@@ -46,10 +46,12 @@ application does not initialize Supabase Auth or cloud sync, so these values
 may remain blank. Local development currently uses the `celestcare-dev`
 Supabase project; its environment values load in Next.js development mode,
 but this does not mean Auth is implemented or verified. A production project
-has not been provisioned and is deferred. Before production, configure a
-separate project and its own values; a separate environment file pointing to
-`celestcare-dev` is not production isolation. Never commit credentials or
-privileged keys.
+has not been provisioned and is deferred. When production is approved, use a
+separate Supabase project with its own URL and publishable key; a separate
+environment file pointing to `celestcare-dev` is not production isolation.
+Keep local values in ignored environment-specific files and production values
+in the selected hosting provider. Never commit credentials or privileged
+keys.
 
 ## Further reading
 
