@@ -41,14 +41,18 @@ The demo shelf can also show a clearly labeled illustrative weather scenario. Th
 
 See `.env.example` for the blank Next.js Supabase URL and publishable-key
 variables, and [the authentication design](docs/ui-integration-offline-design.md#91-authentication)
-for provider, redirect, session, and security requirements. The current
-application does not initialize Supabase Auth or cloud sync, so these values
-may remain blank. Local development currently uses the `celestcare-dev`
-Supabase project; its environment values load in Next.js development mode,
-but this does not mean Auth is implemented or verified. A production project
-has not been provisioned and is deferred. When production is approved, use a
-separate Supabase project with its own URL and publishable key; a separate
-environment file pointing to `celestcare-dev` is not production isolation.
+for provider, redirect, session, and security requirements. See the
+[shared/web authentication integration](docs/authentication-integration.md)
+for the service contract and current implementation status. The shared/web
+authentication service and SSR session plumbing read these values; they must
+be present to use those paths. Authentication UI and cloud sync are not
+implemented; live Auth behavior is not verified. Local development currently
+uses the `celestcare-dev` Supabase project; its environment values load in
+Next.js development mode, but this does not verify provider connectivity or
+Auth flows. A production project has not been provisioned and is deferred.
+When production is approved, use a separate Supabase project with its own URL
+and publishable key; a separate environment file pointing to `celestcare-dev`
+is not production isolation.
 Keep local values in ignored environment-specific files and production values
 in the selected hosting provider. Never commit credentials or privileged
 keys.
