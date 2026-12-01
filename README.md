@@ -39,7 +39,14 @@ The demo shelf can also show a clearly labeled illustrative weather scenario. Th
 
 ## Optional configuration
 
-See `.env.example`. Cloud sync is not enabled. Leave the Supabase fields blank.
+See `.env.example` for the blank Next.js Supabase URL and publishable-key
+variables, and [the authentication design](docs/ui-integration-offline-design.md#91-authentication)
+for provider, redirect, session, and security requirements. The current
+application does not initialize Supabase Auth or cloud sync, so these values
+may remain blank. When authentication is implemented, development and
+production must use separate Supabase project values: keep local values in
+ignored environment-specific files and configure production values in the
+selected hosting provider. Never commit credentials or privileged keys.
 
 ## Further reading
 

@@ -114,7 +114,7 @@ The AI, OCR, and product-information boxes identify integration boundaries, not 
 1. **Presentation clients:** Android, iOS, and web render workflows and call domain/repository interfaces. Platform-specific capabilities (camera, location, notifications, and local storage) sit behind adapters rather than changing safety decisions.
 2. **Domain services:** deterministic rule and routine logic consume explicit profile, product, allergy/restriction, and context inputs. They return evaluated outputs and warnings. An AI response cannot add a product, remove a block, decide eligibility, or override a rule-based routine. Online explanations may describe only evaluated information and must retain uncertainty.
 3. **Repositories:** validate and persist domain records locally first where the approved offline workflow applies; queue supported mutations with stable client-generated IDs; submit authenticated changes; surface pending, acknowledged, retry, failure, and conflict states. UI code must not implement owner authorization by filtering alone.
-4. **Supabase data boundary:** authenticated clients use the Supabase API with the user's session. PostgreSQL RLS authorizes every private read and write. The public/anonymous client key is not an authorization mechanism. A service-role key must never be embedded in a client. Any privileged server function must authenticate the user, validate ownership, and restrict its operation.
+4. **Supabase data boundary:** authenticated clients use the Supabase API with the user's session. PostgreSQL RLS authorizes every private read and write. The public publishable key (or legacy anon key) is not an authorization mechanism. A service-role key must never be embedded in a client. Any privileged server function must authenticate the user, validate ownership, and restrict its operation.
 5. **Storage boundary:** the client uploads/downloads only through private Storage policies and owner-scoped paths. A private bucket and object policy must prevent cross-account access. Signed URLs, if used, must be short-lived and issued only after authorization.
 6. **External adapters:** Open-Meteo is a candidate pending validation of current terms, attribution, limits, and service behavior. Gemini remains a candidate; OCR and product/ingredient sources remain TBD. External integrations must return explicit failures and must not fabricate successful data.
 
@@ -370,7 +370,12 @@ The following items require approval or validation before implementation; this d
 2. Exact profile and preference field synchronization beyond the explicit shared-account records and AC-078 theme requirement; device-specific location and notification behavior.
 3. Account and individual-record deletion semantics, dependent-record handling, photo-object cleanup, deletion markers for offline devices, backup retention, and recovery guarantees. No cascade, soft-delete, or retention policy is selected.
 4. Conflict behavior for delete-versus-edit and nested collection/order changes; conflict/change-log retention and cleanup.
-5. Supabase project configuration, authentication methods, production environments, schema migrations, RLS policy implementation, Storage bucket settings, and security verification.
+5. Supabase Auth methods and environment-separation strategy are specified in
+   [the UI/integration design, §9.1](ui-integration-offline-design.md#91-authentication).
+   Provisioning separate projects, applying dashboard/provider and deployment
+   settings, supplying real environment values, schema migrations, RLS policy
+   implementation, Storage bucket settings, and security verification remain
+   pending.
 6. Open-Meteo terms, attribution, limits, endpoint validation, outage behavior, and final client/server placement.
 7. AI provider, model/tier, cost, privacy review, server-side integration, and grounding validation. Gemini remains a candidate.
 8. OCR provider/approach and accuracy validation; all extracted product/ingredient fields require user review.
