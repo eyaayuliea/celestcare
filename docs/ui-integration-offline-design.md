@@ -572,7 +572,207 @@ Authentication forms must:
 - Explain required versus optional fields.
 - Prevent sensitive account actions until confirmation is valid.
 
-Supabase Authentication is the selected target provider, but implementation is pending. Google sign-in and provider-dependent verification or recovery flows require provider configuration and validation.
+Supabase Auth is the selected provider. The provider and environment strategy
+are specified here; Supabase projects, dashboard settings, deployment values,
+and application integration remain pending. This section does not claim that
+authentication is currently implemented.
+
+#### Issue ownership and implementation boundary
+
+- **Issue #15** defines the Supabase provider configuration, environment
+  strategy, redirect and session design, and setup prerequisites. It does not
+  implement the auth client, callback routes, shared-account behavior, or
+  authentication screens.
+- **Issue #16** owns implementation of shared account authentication.
+- **Issue #17** owns authentication screens and their user-facing
+  registration, sign-in, and recovery flows.
+- **Issue #55** owns the Expo/React Native cross-platform foundation and
+  native platform integration. Issue #15 does not implement Android or iOS
+  authentication or native session storage.
+
+#### Provider configuration
+
+- Email and password registration and sign-in are in scope. Require email
+  confirmation in both development and production; do not make development
+  easier by disabling verification.
+- Google OAuth remains an intended sign-in method. Enable it only after OAuth
+  credentials are created and configured in the Supabase Dashboard and Google
+  provider console. Store the OAuth client secret in the provider/dashboard,
+  never in this repository or a client bundle.
+- Configure password recovery and verification email templates to return only
+  to the corresponding environment's allowlisted application URL. Recovery
+  requests must use neutral responses that do not disclose whether an account
+  exists.
+- Use the exact Supabase Auth callback URL shown by the project's dashboard in
+  the OAuth provider configuration. Use the Supabase SDK's supported code
+  exchange flow; do not implement token parsing or refresh protocols manually.
+- Use separate development and production Supabase projects/configuration.
+  Configure each project's Site URL and redirect allowlist with only its real
+  application origins and required callback paths. For local development, use
+  the actual local origin (currently `http://localhost:3000`) and the callback
+  path selected when the auth routes are implemented. Production origins and
+  callback paths are placeholders until hosting is selected; do not invent or
+  allowlist wildcard production URLs.
+- In the Supabase Dashboard, configure the email provider, email confirmation,
+  password/recovery templates, Google provider when its credentials are ready,
+  Site URL, redirect allowlist, and email delivery settings. Configure an
+  approved production email sender where required. Dashboard and provider
+  configuration is manual and is not completed by repository changes.
+
+#### Environment strategy and key handling
+
+The current repository is a Next.js application. Its safe, blank template is
+`.env.example`; use the following public variables when the auth client is
+implemented:
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
+
+For local development, use `.env.development.local` with the development
+project's values. A local production build may use `.env.production.local`;
+real production values belong in the selected hosting provider's production
+environment settings, not a committed file. Use distinct development and
+production project URLs and publishable keys. All `.env` and `.env.*` files
+are ignored except the safe `.env.example` template.
+
+The Supabase URL and publishable key (or legacy anon key, if that is what the
+project dashboard currently provides) are public client configuration, not
+authorization by themselves. Private data must be protected by the approved
+server-side authorization and Row Level Security policies. Never expose a
+service-role/secret key, database password, OAuth client secret, or other
+privileged credential through `NEXT_PUBLIC_*`, `EXPO_PUBLIC_*`, browser code,
+mobile code, logs, or committed files.
+
+When the Expo/React Native foundation is implemented under Issue #55, use its
+public environment convention (`EXPO_PUBLIC_SUPABASE_URL` and
+`EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) for that app, mapped to that
+environment's same Supabase project values. Do not add a second set of values
+or a native client/storage implementation before that foundation is selected.
+
+#### Redirect and callback behavior
+
+- Registration sends a verification link. The app must not treat a
+  registration response as an authenticated session unless the SDK reports a
+  valid session; the user follows the verification link and returns through an
+  allowlisted callback.
+- Google OAuth returns through the Supabase callback endpoint configured in
+  the provider console, then through an allowlisted application callback. The
+  application completes the SDK code exchange before treating the user as
+  signed in.
+- Password recovery returns to an allowlisted application recovery route.
+  After the recovery callback establishes the recovery session, the user may
+  set a new password. Redirect destinations must be internal/allowlisted; do
+  not trust arbitrary `next` query values.
+- Callback errors, provider cancellation, expired links, and invalid recovery
+  links must produce an explicit retry or recovery path without exposing
+  credentials or account-existence information.
+
+The concrete callback routes and final application URLs are not implemented or
+selected here. Add only the exact development and production URLs to their
+respective Supabase allowlists once those routes and hosting values exist.
+
+#### Session lifecycle and logout
+
+- Use the official Supabase JavaScript SDK for Auth operations and its
+  supported session persistence and automatic access-token refresh; do not
+  write custom token storage, cryptography, or refresh logic.
+- A successful sign-in establishes the SDK session. The platform adapter must
+  persist and restore that session according to the platform's supported
+  storage model. For the current Next.js App Router, use Supabase's
+  `@supabase/ssr` cookie-based browser/server clients and the matching
+  Next.js 15 `middleware.ts` refresh flow when web auth is implemented. For
+  native clients, select and validate platform-appropriate storage as part of
+  Issue #55 rather than assuming browser `localStorage` is suitable.
+- Session and access-token expiration follow the Supabase Auth settings for
+  each project. No custom session timeout is approved here; retain reviewed
+  provider defaults until a security requirement justifies a documented,
+  tested change in both environments.
+- Use one refresh authority per active session. Do not run competing refresh
+  logic in multiple middleware, server, and client paths; Supabase refresh
+  tokens are rotated, and duplicate refresh attempts can invalidate a session.
+- Server-side access checks must validate the user/session with the supported
+  server-side SDK method (such as `getClaims()`); do not trust an unvalidated
+  cookie or a cached session object as proof of identity.
+- Treat an SDK signed-out state or definitive invalid/expired refresh failure
+  as unauthenticated: clear local auth state, block protected account access,
+  and direct the user to sign in again. Treat a transient network failure as
+  unavailable rather than proof of sign-out; never report a server operation
+  as successful without authorization. Keep offline work and its sync status
+  explicit.
+- Logout should explicitly use the SDK's local-session scope
+  (`signOut({ scope: 'local' })`) so it clears this device's session without
+  silently signing the user out of other devices. Surface a returned server
+  revocation/network error; local sign-out may still have completed. Logout
+  clears the local session but does not immediately invalidate an already
+  issued access token; it may remain valid until expiry. Do not promise
+  immediate token revocation. Any stronger immediate-revocation requirement
+  needs an explicit server-side session check and security review.
+- Logout clears the platform's stored authentication session and in-memory
+  authenticated state, then returns to the sign-in entry point. Account-owned
+  offline-data deletion or account-switch cleanup is not defined here and must
+  follow the separately approved account lifecycle policy; logging out must
+  not be represented as deleting server or local records.
+- Never log access tokens, refresh tokens, cookies, OAuth codes, or credential
+  values. Show actionable authentication and network errors without including
+  secrets.
+
+Official implementation references:
+
+- [Supabase Next.js server-side authentication](https://supabase.com/docs/guides/auth/server-side/nextjs)
+- [Supabase session and refresh behavior](https://supabase.com/docs/guides/auth/sessions)
+- [Supabase JavaScript sign-out scopes](https://supabase.com/docs/reference/javascript/auth-signout)
+- [Supabase React Native authentication](https://supabase.com/docs/guides/auth/quickstarts/react-native)
+
+#### Session and logout verification
+
+**Verification status:** not executed. The repository currently has no
+Supabase client, callback routes, auth UI, configured Supabase project, or
+provider credentials. The following manual verification is required after the
+relevant auth implementation and environment setup; it is not evidence that
+the behavior already works:
+
+1. In a non-production project, establish a valid test-user session on two
+   clients. Complete email confirmation as required, then verify the target
+   client can access a protected resource while its access token is valid.
+2. From the second test client, use the supported SDK operation
+   `signOut({ scope: 'global' })` to invalidate the test user's server-side
+   sessions and refresh tokens. This test-only global sign-out also signs out
+   the second client. Do not use a production account.
+3. On the target client, attempt a refresh through the SDK (or wait for its
+   normal refresh lifecycle). Verify that the revoked refresh token cannot
+   establish a renewed session. Inspect the SDK result/state, not token
+   contents.
+4. Do not expect refresh-token revocation or local sign-out to immediately
+   invalidate an access token that was already issued. While that access token
+   remains unexpired, a resource that validates only the token may still accept
+   it. A separately implemented server-side session check may reject it sooner;
+   verify and document that behavior separately if present.
+5. After the target access token expires according to that project's configured
+   expiry, request the protected resource again. Verify that the expired token
+   is rejected, or that a stricter server-side session check has already
+   denied access. Do not claim immediate invalidation unless that independent
+   authorization check actually rejects the request.
+6. When the SDK reports a definitive invalid session, verify that the
+   application transitions to unauthenticated state, clears local auth state
+   according to the SDK's documented behavior, and blocks protected access.
+   Do not infer this state merely from a transient refresh or network error.
+7. Separately test a transient network failure while the test session and
+   refresh token are still valid. Verify the app reports unavailable/retry
+   state rather than definitive logout, then reconnect and confirm the SDK can
+   refresh successfully.
+8. Test local logout with `signOut({ scope: 'local' })`. Confirm the current
+   client clears its local session and returns to the sign-in entry point,
+   while another test client's session remains active. If server revocation
+   fails because the network is unavailable, surface the error without
+   restoring the locally cleared session.
+9. Record platform, environment, whether the access token was valid or expired,
+   the refresh outcome, SDK auth state, and protected-resource result. Never
+   include tokens, cookies, credentials, or email-link codes in test evidence.
+
+Local web tests alone will not verify hosted provider setup, real email
+delivery, production redirects, or Android/iOS session storage.
 
 ### 9.2 Notifications and Reminders
 
@@ -1189,7 +1389,9 @@ The Figma baseline is linked in §15.1. This checklist does not add a page to th
 - AI provider, model, privacy, and grounding behavior.
 - Commercial weather-service terms.
 - Notification schedules, thresholds, channels, and delivery guarantees.
-- Supabase schema, deployment, RLS, and Storage configuration.
+- Supabase project provisioning and dashboard/deployment configuration using
+  the auth and environment strategy in §9.1; schema migrations, RLS, and
+  Storage configuration remain pending.
 - Detailed synchronization implementation.
 - Conflict-retention and cleanup policy.
 - Account and photo deletion lifecycle.
